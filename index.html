@@ -30,11 +30,10 @@ button:disabled{cursor:default;opacity:.8}
 .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(128deg,transparent 0 14px,#efcf8920 15px,transparent 16px 30px);mask-image:linear-gradient(90deg,transparent 28%,#000 105%);opacity:.38;pointer-events:none}
 .hero:after{content:"";position:absolute;z-index:-1;right:-140px;top:-260px;width:500px;height:500px;border:1px solid #b5985744;border-radius:50%;box-shadow:0 0 0 28px #b5985710,0 0 0 56px #b5985709,0 0 0 84px #b5985708;pointer-events:none}
 .brand-plaque{background:linear-gradient(145deg,#fff,#f6f1e8);border:1px solid #fff;border-radius:18px;max-width:260px;margin:0 auto 22px;padding:14px 17px;box-shadow:0 12px 30px #0005,0 0 0 4px #d2b5771b}
-.brand-plaque svg{display:block;width:100%;height:auto}
+.brand-plaque img,.brand-plaque svg{display:block;width:100%;height:auto;border-radius:10px}
 .eyebrow{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 10px;font-size:10px;font-weight:800;letter-spacing:.17em;color:var(--gold);text-transform:uppercase}
 .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #e8cc7b88}
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(30px,5.2vw,48px);line-height:1.08;letter-spacing:-.045em;margin:0 0 12px;color:#fff8eb}
-.hero p.description{color:#d2cabb;font-size:13px;margin:0 auto;max-width:400px}
 .pay-types{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:17px}
 .pay-types span{color:#e4d5ba;border:1px solid #74654d75;background:#211e1770;border-radius:6px;padding:3px 10px;font-size:10px;letter-spacing:.10em;font-weight:700}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:27px 0 13px}
@@ -92,7 +91,7 @@ dialog .qr-wrap{width:min(220px,100%);margin:14px auto;background:white;border-r
 .dialog-description{color:#c9c0b1;font-size:12px;margin:0}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:10;pointer-events:none;max-width:calc(100% - 24px);width:max-content;display:flex;align-items:center;gap:9px;background:#f1ddb4;color:#20190e;padding:13px 17px;border:1px solid #ffeac1;border-radius:14px;box-shadow:0 10px 40px #0008;font-size:13px;font-weight:700;transition:opacity .22s,transform .22s;overflow-wrap:anywhere}
 #toast.visible{opacity:1;transform:translate(-50%,0)}
-@media(min-width:600px){.shell{width:min(100% - 64px,1000px)}.topbar{padding:24px 0}.brand-lockup>svg{width:100px}.brand-divider,.brand-text{display:block}.hero{display:grid;grid-template-columns:0.8fr 1.2fr;gap:36px;align-items:center;text-align:left;padding:36px}.brand-plaque{margin:0;width:100%;max-width:300px;padding:20px}.eyebrow,.pay-types{justify-content:flex-start}.hero p.description{margin:0}.section-head{margin-top:32px}.account{padding:20px}.recipient{font-size:19px}.iban{font-size:18px}.quick{font-size:12px}}
+@media(min-width:600px){.shell{width:min(100% - 64px,1000px)}.topbar{padding:24px 0}.brand-lockup>svg{width:100px}.brand-divider,.brand-text{display:block}.hero{display:grid;grid-template-columns:0.8fr 1.2fr;gap:36px;align-items:center;text-align:left;padding:36px}.brand-plaque{margin:0;width:100%;max-width:300px;padding:20px}.eyebrow,.pay-types{justify-content:flex-start}.section-head{margin-top:32px}.account{padding:20px}.recipient{font-size:19px}.iban{font-size:18px}.quick{font-size:12px}}
 @media(min-width:760px){.accounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.bank-name h3{font-size:21px}.hero{padding:42px 48px}.section-head h2{font-size:25px}.field{padding:17px}.recipient{min-height:51px}.iban{min-height:45px}.bank-top{margin-bottom:20px}}
 @media(max-width:350px){.shell{width:calc(100% - 22px)}.account{padding:12px}.field{padding:12px}.nfc-badge{font-size:10px}.quick{font-size:10px}.hero{padding:22px 15px}.iban{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -210,40 +209,8 @@ dialog[open]::backdrop{animation:osyamBackdrop .25s ease both}
 <main class="shell">
   <section class="hero" aria-labelledby="page-title">
     <div class="hero-glimmer" aria-hidden="true"></div>
-    <div class="brand-plaque"><svg class="w-full max-w-[330px] h-auto" width="330" height="111" viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yasemin Çiçekçilik logosu">
-                        <defs>
-                            <linearGradient id="yaseminGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#0d5c1a"/>
-                                <stop offset="50%" stop-color="#074210"/>
-                                <stop offset="100%" stop-color="#042b0a"/>
-                            </linearGradient>
-                            <linearGradient id="roseRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#f41c3c"/>
-                                <stop offset="55%" stop-color="#c40624"/>
-                                <stop offset="100%" stop-color="#7d0214"/>
-                            </linearGradient>
-                            <linearGradient id="roseHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#ff6b81"/>
-                                <stop offset="100%" stop-color="#d60a2a"/>
-                            </linearGradient>
-                        </defs>
-                        <g transform="translate(8, 4)">
-                            <path d="M56 58 C68 78, 82 96, 98 108" stroke="url(#yaseminGreen)" stroke-width="4" fill="none" stroke-linecap="round"/>
-                            <path d="M52 57 C39 54, 33 61, 40 66 C45 62, 50 60, 54 59 Z" fill="#0d691d"/>
-                            <path d="M58 55 C71 51, 78 58, 71 64 C66 60, 61 58, 57 57 Z" fill="#0a5216"/>
-                            <path d="M54 58 L48 73 L56 62 L63 72 L57 57 Z" fill="#073d10"/>
-                            <path d="M46 53 C36 47, 30 51, 35 56 C40 55, 44 54, 46 53 Z" fill="#138026"/>
-                            <path d="M39 51 C27 39, 29 17, 43 9 C53 4, 64 11, 66 23 C69 36, 63 50, 54 55 C47 56, 42 54, 39 51 Z" fill="url(#roseRed)"/>
-                            <path d="M43 9 C37 20, 39 38, 50 52 C39 49, 29 38, 32 23 C33 16, 38 11, 43 9 Z" fill="#8f0318"/>
-                            <path d="M51 12 C58 17, 61 31, 54 47 C49 36, 48 23, 51 12 Z" fill="url(#roseHighlight)" opacity="0.85"/>
-                            <path d="M42 14 C47 10, 55 12, 57 18 C52 17, 46 18, 42 14 Z" fill="#ff8fa0" opacity="0.7"/>
-                        </g>
-                        <path d="M12 88 C12 72, 34 66, 62 78 C84 87, 98 102, 108 108 C104 82, 108 52, 126 38 C142 26, 162 34, 166 56 C167 62, 163 66, 159 63 C154 49, 142 44, 130 53 C118 63, 114 88, 116 116 C117 132, 104 146, 84 146 C66 146, 56 135, 60 123 C63 115, 73 114, 77 121 C80 126, 75 132, 70 132 C74 137, 84 138, 92 132 C100 126, 102 117, 98 110 C84 98, 66 86, 44 84 C29 83, 21 90, 24 98 C26 104, 33 105, 36 101 C39 106, 33 113, 24 111 C15 109, 12 98, 12 88 Z" fill="url(#yaseminGreen)"/>
-                        <text x="172" y="64" fill="#e6126e" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="38" letter-spacing="0.4">Çiçekçilik</text>
-                        <text x="135" y="122" fill="url(#yaseminGreen)" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="94" letter-spacing="-1.5">asemin</text>
-                        <circle cx="378" cy="61" r="7.5" fill="url(#yaseminGreen)"/>
-                    </svg></div>
-    <div><p class="eyebrow">Dijital ödeme noktası</p><h1 id="page-title">Yasemin Çiçekçilik</h1><p class="description">Banka hesap bilgilerine tek dokunuşla ulaşın. Alıcı adını ve IBAN numarasını ayrı ayrı kopyalayarak ödemenizi bankanızdan gerçekleştirin.</p><div class="pay-types"><span>HAVALE</span><span>EFT</span><span>FAST</span></div></div>
+    <div class="brand-plaque"><img src="logo.png" alt="Yasemin Çiçekçilik logosu"></div>
+    <div><p class="eyebrow">Dijital ödeme noktası</p><h1 id="page-title">Yasemin Çiçekçilik</h1><div class="pay-types"><span>HAVALE</span><span>EFT</span><span>FAST</span></div></div>
   </section>
   <section aria-labelledby="accounts-title">
     <div class="section-head"><div><p class="kicker">Ödeme bilgileri</p><h2 id="accounts-title">Banka hesapları</h2></div><span class="count">02 / HESAP</span></div>
@@ -334,3 +301,6 @@ dialog[open]::backdrop{animation:osyamBackdrop .25s ease both}
 </script>
 </body>
 </html>
+```[cite: 1, 2, 4, 5]
+
+`logo.png` dosyasını repoya yükledikten sonra canlı linkte görünüp görünmediğine bakalım; eğer kırık görsel çıkarsa dosya adını veya uzantısını (örneğin `logo.webp` ise `src="logo.webp"`) birebir aynı yapman yeterli.
